@@ -375,19 +375,19 @@
 
         // === AVATAR ===
         var EMOJI_AVATARS = ['👤','😎','🐱','🐼','🦊','🐸','🐧','🦁','🌸','⚡','🔥','🌙'];
-        var currentAvatar = '👤';
+        var currentAvatar = 'https://i.ibb.co/xxxxx/anime.jpg';;
         try {
             var saved = localStorage.getItem('profileAvatar');
             if (saved) currentAvatar = saved;
         } catch(e) {}
 
         function renderAvatar() {
-            var display = document.getElementById('avatarDisplay');
-            if (currentAvatar.indexOf('data:image') === 0) {
-                display.innerHTML = '<img src="' + currentAvatar + '" alt="avatar">';
-            } else {
-                display.innerHTML = currentAvatar;
-            }
+    var display = document.getElementById('avatarDisplay');
+    if (currentAvatar.indexOf('data:image') === 0 || currentAvatar.indexOf('http') === 0) {
+        display.innerHTML = '<img src="' + currentAvatar + '" alt="avatar">';
+    } else {
+        display.innerHTML = currentAvatar;
+    }
         }
 
         function buildPicker() {
