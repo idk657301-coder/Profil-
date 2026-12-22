@@ -298,6 +298,53 @@
             font-size: 0.7rem;
             color: #93c5fd;
         }
+      /* === SKILL BAR === */
+.skill-item {
+    margin-bottom: 16px;
+}
+
+.skill-item:last-child {
+    margin-bottom: 0;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.skill-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #dbeafe;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.skill-percent {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #60a5fa;
+}
+
+.skill-bar {
+    height: 10px;
+    background: rgba(49, 46, 129, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(147, 197, 253, 0.2);
+}
+
+.skill-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #60a5fa, #818cf8, #c7d2fe);
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.6);
+    transition: width 1.5s ease;
+    width: 0;
+}
     </style>
 </head>
 <body>
@@ -353,6 +400,59 @@
                 <div class="hobby-item">📖 Membaca</div>
                 <div class="hobby-item">🎵 Musik</div>
                 <div class="hobby-item">💻 Coding</div>
+              <div class="section">
+    <div class="section-title">📊 Skill & Kemampuan</div>
+
+    <div class="skill-item">
+        <div class="skill-header">
+            <span class="skill-name">💻 Coding</span>
+            <span class="skill-percent">75%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-fill" data-width="75"></div>
+        </div>
+    </div>
+
+    <div class="skill-item">
+        <div class="skill-header">
+            <span class="skill-name">🎮 Gaming</span>
+            <span class="skill-percent">85%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-fill" data-width="85"></div>
+        </div>
+    </div>
+
+    <div class="skill-item">
+        <div class="skill-header">
+            <span class="skill-name">📖 Membaca</span>
+            <span class="skill-percent">70%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-fill" data-width="70"></div>
+        </div>
+    </div>
+
+    <div class="skill-item">
+        <div class="skill-header">
+            <span class="skill-name">🎵 Musik</span>
+            <span class="skill-percent">80%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-fill" data-width="80"></div>
+        </div>
+    </div>
+
+    <div class="skill-item">
+        <div class="skill-header">
+            <span class="skill-name">🎨 Desain</span>
+            <span class="skill-percent">60%</span>
+        </div>
+        <div class="skill-bar">
+            <div class="skill-fill" data-width="60"></div>
+        </div>
+    </div>
+              </div>
             </div>
         </div>
 
@@ -408,6 +508,15 @@
                 display.textContent = FOTO_PROFIL;
             }
         }
+
+    // === ANIMASI SKILL BAR ===
+setTimeout(function() {
+    var fills = document.querySelectorAll('.skill-fill');
+    for (var i = 0; i < fills.length; i++) {
+        var width = fills[i].getAttribute('data-width');
+        fills[i].style.width = width + '%';
+    }
+}, 300);
 
         // === BINTANG ===
         function createStars() {
